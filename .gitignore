@@ -155,3 +155,11 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Postman
+.postman
+postman
+*postman_collection.json
+*postman_environment.json
+*postman_globals.json
+*postman_dump.json
