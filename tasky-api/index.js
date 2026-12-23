@@ -10,7 +10,7 @@ const app = express();
 const port = process.env.PORT;
 
 app.use(express.static(path.join(__dirname, 'public')));
-
+app.use(express.json());
 app.use('/api/tasks', tasksRouter);
 
 app.listen(port, () => {
