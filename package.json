@@ -25,7 +25,7 @@
     "express": "^5.3.0"
   },
   "scripts": {
-    "start": "babel-node index.js",
+    "start": "babel-node tasky-api/index.js",
     "dev": "nodemon --exec npm start"
   }
 }
