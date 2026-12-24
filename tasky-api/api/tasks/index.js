@@ -22,13 +22,18 @@ router.get('/:id', (req, res) => {
 //Add a task
 router.post('/', (req, res) => {
     const { title, description, deadline, priority, done } = req.body;
+    // Get the current date and time as a standard ISO string
+    const now = new Date().toISOString();
     const newTask = {
         id: uuidv4(),
         title,
         description,
         deadline,
         priority,
-        done
+        done,
+        // A brand new task has never been changed, so both timestamps start out the same
+        created_at: now,
+        updated_at: now
     };
     tasksData.tasks.push(newTask);
     res.status(201).json(newTask);
@@ -43,6 +48,8 @@ router.put('/:id', (req, res) => {
         return res.status(404).json({ status: 404, message: 'Task not found' });
     }
     const updatedTask = { ...tasksData.tasks[taskIndex], ...req.body, id:id };
+    // Done after the spread above so it always wins, even if the request body happens to contain its own updated_at value
+    updatedTask.updated_at = new Date().toISOString();
     tasksData.tasks[taskIndex] = updatedTask;
     res.json(updatedTask);
 });
